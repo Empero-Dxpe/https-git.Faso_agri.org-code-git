@@ -1,0 +1,521 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FASO AGRI</title>
+    <link rel="stylesheet" href="pro.css">
+</head>
+<body>
+    <header>
+        <h1><img src="logo.png.jpeg" alt="Logo FASO AGRI" class="site-logo"></h1>
+        <p class="header-subtitle">Choix unique des agriculteurs</p>
+    </header>
+
+    <div class="header-separator">
+        <svg viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,40 C300,90 900,-30 1200,40 L1200,100 L0,100 Z" fill="#ffffff" opacity="0.8"/>
+        </svg>
+    </div>
+
+    <nav class="main-nav">
+        <a href="#produits">Produits</a>
+        <a href="#avis">Avis</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="produits">
+        <h2>Nos produits</h2>
+        <p>Des produits agricoles de qualité pour accompagner vos récoltes.</p>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <h3>Engrais Organique</h3>
+                <p>Engrais naturel pour une agriculture durable</p>
+                <p class="price">15 000 FCFA</p>
+                <button class="btn-add-cart" data-product="Engrais Organique" data-price="15000">Ajouter au panier</button>
+            </div>
+
+            <div class="product-card">
+                <h3>Semences de Maïs</h3>
+                <p>Semences hybrides haute performance</p>
+                <p class="price">25 000 FCFA</p>
+                <button class="btn-add-cart" data-product="Semences de Maïs" data-price="25000">Ajouter au panier</button>
+            </div>
+
+            <div class="product-card">
+                <h3>Pesticides Bio</h3>
+                <p>Protection naturelle contre les parasites</p>
+                <p class="price">12 000 FCFA</p>
+                <button class="btn-add-cart" data-product="Pesticides Bio" data-price="12000">Ajouter au panier</button>
+            </div>
+
+            <div class="product-card">
+                <h3>Outils Agricoles</h3>
+                <p>Équipement essentiel pour vos champs</p>
+                <p class="price">35 000 FCFA</p>
+                <button class="btn-add-cart" data-product="Outils Agricoles" data-price="35000">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div class="cart-container">
+            <button class="btn-cart-toggle">🛒 Panier (<span id="cart-count">0</span>)</button>
+            <div class="cart-panel" id="cart-panel">
+                <h3>Votre panier</h3>
+                <div id="cart-items"></div>
+                <div class="cart-total">
+                    <strong>Total: <span id="cart-total">0</span> FCFA</strong>
+                </div>
+                <button class="btn-order-cart" id="btn-order-cart">Commander via WhatsApp</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="avis">
+        <h2>Avis des clients</h2>
+        <p>Découvrez les avis et retours de nos clients satisfaits.</p>
+
+        <!-- Formulaire de commentaire -->
+        <div class="comment-form">
+            <h3>Donnez votre avis</h3>
+            <input type="text" id="comment-name" placeholder="Votre nom" style="padding: 8px; margin: 8px; width: 200px;">
+            <textarea id="comment-text" placeholder="Votre commentaire..." style="padding: 8px; margin: 8px; width: 100%; max-width: 500px; height: 100px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+            <div style="margin: 8px;">
+                <label style="margin-right: 15px;">
+                    <input type="radio" name="comment-rating" value="5"> ⭐⭐⭐⭐⭐ Excellent
+                </label>
+                <label style="margin-right: 15px;">
+                    <input type="radio" name="comment-rating" value="4"> ⭐⭐⭐⭐ Très bien
+                </label>
+                <label style="margin-right: 15px;">
+                    <input type="radio" name="comment-rating" value="3"> ⭐⭐⭐ Bien
+                </label>
+            </div>
+            <button id="btn-submit-comment" class="btn-admin" style="margin: 8px;">Envoyer mon avis</button>
+        </div>
+
+        <!-- Liste des commentaires -->
+        <div id="comments-list" style="margin-top: 30px;">
+            <h3>Commentaires des visiteurs</h3>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>Téléphone : +226 64 03 64 63</p>
+        <p>Email : contact@fasoagri.com</p>
+        <p><a href="https://wa.me/22664036463" target="_blank" class="whatsapp-link">📱 Nous contacter sur WhatsApp</a></p>
+    </section>
+
+    <!-- Bouton d'accès admin caché -->
+    <div class="admin-access">
+        <button id="btn-admin-access" style="position: fixed; bottom: 20px; left: 20px; background: #666; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; opacity: 0.3;">⚙️</button>
+    </div>
+
+    <!-- Section Administration -->
+    <section id="admin-section" class="admin-panel" style="display: none;">
+        <h2>🔐 Administration des Produits</h2>
+
+        <!-- Formulaire de connexion -->
+        <div id="admin-login">
+            <h3>Connexion Administrateur</h3>
+            <input type="password" id="admin-password" placeholder="Mot de passe" style="padding: 10px; margin: 10px 0; width: 200px;">
+            <button id="btn-admin-login" class="btn-admin">Se connecter</button>
+        </div>
+
+        <!-- Interface d'administration -->
+        <div id="admin-interface" style="display: none;">
+            <h3>Gestion des Produits</h3>
+
+            <!-- Formulaire d'ajout de produit -->
+            <div class="admin-form">
+                <h4>Ajouter un nouveau produit</h4>
+                <input type="text" id="product-name" placeholder="Nom du produit" style="padding: 8px; margin: 5px; width: 200px;">
+                <input type="text" id="product-description" placeholder="Description" style="padding: 8px; margin: 5px; width: 250px;">
+                <input type="number" id="product-price" placeholder="Prix (FCFA)" style="padding: 8px; margin: 5px; width: 120px;">
+                <input type="file" id="product-image-file" accept="image/*" style="padding: 8px; margin: 5px; width: 300px;">
+                <input type="text" id="product-image" placeholder="URL de l'image (optionnel)" style="padding: 8px; margin: 5px; width: 300px;">
+                <img id="product-image-preview" src="" alt="Aperçu de l'image" style="display:none; width: 100%; max-width: 300px; margin: 10px 0; border-radius: 8px;" />
+                <button id="btn-add-product" class="btn-admin">Ajouter</button>
+            </div>
+
+            <!-- Liste des produits existants -->
+            <div class="admin-products-list">
+                <h4>Produits existants</h4>
+                <div id="admin-products"></div>
+            </div>
+
+            <button id="btn-admin-logout" class="btn-admin" style="background: #ff4444;">Déconnexion</button>
+        </div>
+    </section>
+
+    <div class="footer-separator">
+        <svg viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,60 C300,10 900,120 1200,60 L1200,0 L0,0 Z" fill="#ffffff" opacity="0.9"/>
+        </svg>
+    </div>
+
+    <footer>
+        <small>Copyright © 2026 FASO AGRI</small>
+    </footer>
+
+    <script>
+        // Gestion du panier
+        let cart = JSON.parse(localStorage.getItem('fasoAgriCart')) || [];
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+
+            cartCount.textContent = cart.length;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Votre panier est vide</p>';
+                cartTotal.textContent = '0';
+                return;
+            }
+
+            let total = 0;
+            cartItems.innerHTML = '';
+
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                cartItems.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.name} (x${item.quantity})</span>
+                        <span>${(item.price * item.quantity).toLocaleString()} FCFA</span>
+                        <button class="btn-remove" onclick="removeFromCart(${index})">❌</button>
+                    </div>
+                `;
+            });
+
+            cartTotal.textContent = total.toLocaleString();
+        }
+
+        function addToCart(productName, price) {
+            const existingItem = cart.find(item => item.name === productName);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: productName,
+                    price: parseInt(price),
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem('fasoAgriCart', JSON.stringify(cart));
+            updateCartDisplay();
+
+            // Animation du bouton
+            event.target.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                event.target.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('fasoAgriCart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+        function orderViaWhatsApp() {
+            if (cart.length === 0) {
+                alert('Votre panier est vide !');
+                return;
+            }
+
+            let message = 'Bonjour, je souhaite commander :\n\n';
+            let total = 0;
+
+            cart.forEach(item => {
+                message += `• ${item.name} (x${item.quantity}) - ${(item.price * item.quantity).toLocaleString()} FCFA\n`;
+                total += item.price * item.quantity;
+            });
+
+            message += `\nTotal: ${total.toLocaleString()} FCFA`;
+
+            const whatsappUrl = `https://wa.me/22664036463?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Gestion des produits
+        let products = JSON.parse(localStorage.getItem('fasoAgriProducts')) || [
+            { name: 'Engrais Organique', description: 'Engrais naturel pour une agriculture durable', price: 15000, image: 'https://via.placeholder.com/400x260?text=Engrais+Organique' },
+            { name: 'Semences de Maïs', description: 'Semences hybrides haute performance', price: 25000, image: 'https://via.placeholder.com/400x260?text=Semences+de+Ma%C3%AFs' },
+            { name: 'Pesticides Bio', description: 'Protection naturelle contre les parasites', price: 12000, image: 'https://via.placeholder.com/400x260?text=Pesticides+Bio' },
+            { name: 'Outils Agricoles', description: 'Équipement essentiel pour vos champs', price: 35000, image: 'https://via.placeholder.com/400x260?text=Outils+Agricoles' }
+        ];
+
+        function saveProducts() {
+            localStorage.setItem('fasoAgriProducts', JSON.stringify(products));
+        }
+
+        function renderProducts() {
+            const productsGrid = document.querySelector('.products-grid');
+            productsGrid.innerHTML = '';
+
+            products.forEach((product, index) => {
+                productsGrid.innerHTML += `
+                    <div class="product-card">
+                        <img src="${product.image || 'https://via.placeholder.com/400x260?text=Produit'}" alt="${product.name}" class="product-image">
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                        <p class="price">${product.price.toLocaleString()} FCFA</p>
+                        <button class="btn-add-cart" data-product="${product.name}" data-price="${product.price}">Ajouter au panier</button>
+                    </div>
+                `;
+            });
+
+            // Réattacher les écouteurs d'événements
+            document.querySelectorAll('.btn-add-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const product = this.getAttribute('data-product');
+                    const price = this.getAttribute('data-price');
+                    addToCart(product, price);
+                });
+            });
+        }
+
+        function renderAdminProducts() {
+            const adminProducts = document.getElementById('admin-products');
+            adminProducts.innerHTML = '';
+
+            products.forEach((product, index) => {
+                adminProducts.innerHTML += `
+                    <div class="admin-product-item">
+                        <img src="${product.image || 'https://via.placeholder.com/80x80?text=Photo'}" alt="${product.name}" class="admin-product-thumb">
+                        <div class="admin-product-info">
+                            <strong>${product.name}</strong><br>
+                            ${product.description}<br>
+                            <span style="color: #f39224; font-weight: bold;">${product.price.toLocaleString()} FCFA</span>
+                        </div>
+                        <div class="admin-product-actions">
+                            <button class="btn-edit" onclick="editProduct(${index})">✏️</button>
+                            <button class="btn-delete" onclick="deleteProduct(${index})">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Fonctions d'administration
+        function showAdminPanel() {
+            document.getElementById('admin-section').style.display = 'block';
+            document.getElementById('admin-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function loginAdmin() {
+            const password = document.getElementById('admin-password').value;
+            if (password === '#R@himKTG66#') {
+                document.getElementById('admin-login').style.display = 'none';
+                document.getElementById('admin-interface').style.display = 'block';
+                renderAdminProducts();
+            } else {
+                alert('Mot de passe incorrect !');
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('admin-login').style.display = 'block';
+            document.getElementById('admin-interface').style.display = 'none';
+            document.getElementById('admin-password').value = '';
+        }
+
+        function addProduct() {
+            const name = document.getElementById('product-name').value.trim();
+            const description = document.getElementById('product-description').value.trim();
+            const price = parseInt(document.getElementById('product-price').value);
+            const imageUrl = document.getElementById('product-image').value.trim();
+            const fileInput = document.getElementById('product-image-file');
+            const file = fileInput.files[0];
+
+            if (!name || !description || !price || price <= 0) {
+                alert('Veuillez remplir tous les champs correctement !');
+                return;
+            }
+
+            const createProduct = (imageData) => {
+                products.push({
+                    name,
+                    description,
+                    price,
+                    image: imageData || 'https://via.placeholder.com/400x260?text=Produit'
+                });
+                saveProducts();
+                renderProducts();
+                renderAdminProducts();
+
+                // Vider le formulaire
+                document.getElementById('product-name').value = '';
+                document.getElementById('product-description').value = '';
+                document.getElementById('product-price').value = '';
+                document.getElementById('product-image').value = '';
+                fileInput.value = '';
+                document.getElementById('product-image-preview').style.display = 'none';
+
+                alert('Produit ajouté avec succès !');
+            };
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    createProduct(event.target.result);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                createProduct(imageUrl);
+            }
+        }
+
+        function editProduct(index) {
+            const product = products[index];
+            const newName = prompt('Nouveau nom :', product.name);
+            const newDescription = prompt('Nouvelle description :', product.description);
+            const newPrice = parseInt(prompt('Nouveau prix :', product.price));
+            const newImage = prompt('Nouvelle URL de l\'image :', product.image);
+
+            if (newName && newDescription && newPrice > 0) {
+                products[index] = {
+                    name: newName,
+                    description: newDescription,
+                    price: newPrice,
+                    image: newImage || 'https://via.placeholder.com/400x260?text=Produit'
+                };
+                saveProducts();
+                renderProducts();
+                renderAdminProducts();
+                alert('Produit modifié avec succès !');
+            }
+        }
+
+        function deleteProduct(index) {
+            if (confirm(`Êtes-vous sûr de vouloir supprimer "${products[index].name}" ?`)) {
+                products.splice(index, 1);
+                saveProducts();
+                renderProducts();
+                renderAdminProducts();
+                alert('Produit supprimé avec succès !');
+            }
+        }
+
+        // Gestion des commentaires
+        let comments = JSON.parse(localStorage.getItem('fasoAgriComments')) || [];
+
+        function saveComments() {
+            localStorage.setItem('fasoAgriComments', JSON.stringify(comments));
+        }
+
+        function displayComments() {
+            const commentsList = document.getElementById('comments-list');
+            const commentsHtml = commentsList.innerHTML.split('<h3>')[0] + '<h3>Commentaires des visiteurs</h3>';
+
+            if (comments.length === 0) {
+                commentsList.innerHTML = commentsHtml + '<p style="color: #999;">Aucun commentaire pour le moment. Soyez le premier !</p>';
+                return;
+            }
+
+            let html = commentsHtml;
+            comments.forEach((comment, index) => {
+                const stars = '⭐'.repeat(comment.rating);
+                html += `
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <strong>${comment.name}</strong>
+                            <span class="comment-rating">${stars}</span>
+                        </div>
+                        <p class="comment-text">${comment.text}</p>
+                        <small style="color: #999;">${new Date(comment.date).toLocaleDateString('fr-FR')}</small>
+                    </div>
+                `;
+            });
+            commentsList.innerHTML = html;
+        }
+
+        function submitComment() {
+            const name = document.getElementById('comment-name').value.trim();
+            const text = document.getElementById('comment-text').value.trim();
+            const rating = parseInt(document.querySelector('input[name="comment-rating"]:checked')?.value) || 3;
+
+            if (!name || !text) {
+                alert('Veuillez remplir tous les champs !');
+                return;
+            }
+
+            comments.unshift({
+                name,
+                text,
+                rating,
+                date: new Date().toISOString()
+            });
+
+            saveComments();
+            displayComments();
+
+            // Vider le formulaire
+            document.getElementById('comment-name').value = '';
+            document.getElementById('comment-text').value = '';
+            document.querySelectorAll('input[name="comment-rating"]').forEach(r => r.checked = false);
+
+            alert('Merci pour votre avis !');
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            updateCartDisplay();
+            displayComments();
+
+            // Écouteurs d'événements pour les boutons "Ajouter au panier"
+            document.querySelectorAll('.btn-add-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const product = this.getAttribute('data-product');
+                    const price = this.getAttribute('data-price');
+                    addToCart(product, price);
+                });
+            });
+
+            // Toggle du panier
+            document.querySelector('.btn-cart-toggle').addEventListener('click', function() {
+                document.getElementById('cart-panel').classList.toggle('active');
+            });
+
+            // Bouton commander
+            document.getElementById('btn-order-cart').addEventListener('click', orderViaWhatsApp);
+
+            // Administration
+            document.getElementById('btn-admin-access').addEventListener('click', showAdminPanel);
+            document.getElementById('btn-admin-login').addEventListener('click', loginAdmin);
+            document.getElementById('btn-admin-logout').addEventListener('click', logoutAdmin);
+            document.getElementById('btn-add-product').addEventListener('click', addProduct);
+            document.getElementById('product-image-file').addEventListener('change', function() {
+                const preview = document.getElementById('product-image-preview');
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        preview.src = event.target.result;
+                        preview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    preview.src = '';
+                    preview.style.display = 'none';
+                }
+            });
+
+            // Commentaires
+            document.getElementById('btn-submit-comment').addEventListener('click', submitComment);
+
+            // Entrée pour le mot de passe
+            document.getElementById('admin-password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginAdmin();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
